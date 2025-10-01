@@ -3,9 +3,10 @@ try:
     import argparse
     from urllib.parse import urlencode
     from pylatexenc.latexencode import utf8tolatex
+    from html import unescape
 
     def format_name(name, name_of_interest):
-        '''
+        r'''
         Reformat names from 'Last, First' to 'First Last', translating its character to \LaTeX format
         '''
         parts = name.split(',')
@@ -19,7 +20,7 @@ try:
             return utf8tolatex(formatted_name)
     
     def format_authors(authors, name_of_interest):
-        '''
+        r'''
         Reformat and check for the name of interest
         '''
         formatted_authors = [format_name(author, name_of_interest) for author in authors]
@@ -36,26 +37,28 @@ try:
         else:
             return ', '.join(formatted_authors)
 
-    def format_latex_publication(pub, name): 
-        '''
+    def format_latex_publication(pub, name):
+        r'''
         Transform a json-like publication list to items in \LaTeX
         Bold the author 
         '''
         authors = format_authors(pub['author'], name)
-        title = utf8tolatex(pub['title'][0])
+        # NOTE: title is already in latex, but contains html escape
+        # title = utf8tolatex(pub['title'][0])
+        title = utf8tolatex(unescape(pub['title'][0]), non_ascii_only=True)
         if 'doi' in pub.keys(): 
             doi_link = f"https://doi.org/{pub['doi'][0]}"
             formatted_title = f"\\href{{{doi_link}}}{{``{title},''}}"
         else: 
             formatted_title = f"``{title},''"
-        pubname = pub['pub']
+        pubname = utf8tolatex(pub['pub']) # safer conversion
         volume = ' ' + pub['volume'] if 'volume' in pub else ''
         page = ', ' + pub['page'][0] if 'page' in pub else ''
         year = pub['year']
         return f'\\item {authors}, {formatted_title} \\textit{{{pubname}{volume}}}{page} ({year})'
 
     def get_publications(ads_token, library_id, name=None, first_author=None):
-        '''
+        r'''
         Get publications providing ads_token, library_id, and the author of interest, and then print the output as a \LaTeX list.
         '''
         if name is None: name = '_'
@@ -101,4 +104,4 @@ try:
         main()
 
 except Exception as e: 
-    print('\item '+repr(e))
+    print(r'\item '+repr(e))
