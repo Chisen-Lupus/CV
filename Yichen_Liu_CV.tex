@@ -60,6 +60,10 @@
 % % Set the default font family to typewriter
 % \renewcommand*\familydefault{\ttdefault}
 % \usepackage[T1]{fontenc}
+% output today's date in YYYY/MM format
+\usepackage{datetime}
+\newdateformat{ymdate}{\THEYEAR/\twodigit{\THEMONTH}}
+\newcommand{\todayym}{\ymdate\today}
 
 % for testing purpose
 \DeclareRobustCommand{\yichen}[1]{{\sethlcolor{lime}\hl{#1}}}
@@ -73,17 +77,17 @@
 % \vspace{-2ex}
 
 \begin{tabular}{@{}p{0.05\linewidth}@{}p{0.45\linewidth}@{}p{0.05\linewidth}@{}p{0.45\linewidth}}
-    \faPhone & +1-(447)-902-2638 &
+    \faPhone & +1-(520)-621-5950 &
         \orcid{0000-0003-4247-0169} & \href{https://orcid.org/0000-0003-4247-0169}{0000-0003-4247-0169}\\
     \faEnvelopeSquare & \href{mailto:yichenliu@arizona.edu}{yichenliu@arizona.edu} &
         \github{Chisen-Lupus} & \href{https://github.com/Chisen-Lupus}{Chisen-Lupus} \\
     \faGlobe & \href{https://yliu.fit}{https:/\!/yliu.fit} & 
         \googlescholar{GRjhRLUAAAAJ} & \href{https://scholar.google.com.hk/citations?user=GRjhRLUAAAAJ}{Yichen's Google Scholar} \\
-    \,\faMapPin & 933 N Cherry Ave, Tucson, AZ, 85719 & 
+    \,\faMapPin & 933 N Cherry Ave, Tucson, AZ, 85721 & 
         \href{https://ui.adsabs.harvard.edu/public-libraries/lSSV4SVjSrmt-qgqILgTcA}{\textcolor[HTML]{0e46a1}{\aiADS}} & \href{https://ui.adsabs.harvard.edu/public-libraries/lSSV4SVjSrmt-qgqILgTcA}{Yichen's ADS Publications}
 \end{tabular}
 
-\begin{section}{EDUCATION}
+\section{EDUCATION}
 
 \textbf{University of Arizona} | Steward Observatory \hfill AZ, US
 \begin{itemize}[leftmargin=1.5em]
@@ -101,9 +105,7 @@
     \item Major: \textbf{Applied Physics and Chemistry}; Minor: \textbf{Sociology} \hfill \textit{2019/08 - 2022/05}  
 \end{itemize}
 
-\end{section}
-
-\begin{section}{RSEARCH ASSISTANTSHIPS}
+\section{RSEARCH ASSISTANTSHIPS}
 
 \textbf{University of Arizona} | Steward Observatory \hfill AZ, US 
 \begin{itemize}[leftmargin=1.5em]
@@ -130,23 +132,19 @@
 \item Advisor: \href{mailto:hcliu@um.edu.mo}{Professor Hongchao Liu} \hfill \textit{2019/09 - 2022/05}
 \end{itemize}
 
-\end{section}
-
-\begin{section}{RESEARCH AREAS}
+\section{RESEARCH AREAS}
 
 \begin{itemize}[leftmargin=1.5em]
     \item Topics: Black Holes, Quasars, Galaxies, Computational Imaging
     \item Methods: Technical improvements, Model Fitting, Observation, Machine Learning 
 \end{itemize}
 
-\end{section}
-
-% This section uses Python code to get real-time information from ADS
+% NOTE: This section uses Python code to get real-time information from ADS
 % --shell-escape is needed when compiling
-% `requests` and `urllib` needed in the code
+% `requests` and `urllib` are needed in the code
 % compilation time will be greatly increased by including these commands
 
-\begin{section}{PUBLICATIONS}
+\section{PUBLICATIONS}
 
 Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen}
     
@@ -158,19 +156,15 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
 \textbf{Co-Author Publications}
 \begin{enumerate}[leftmargin=1.5em]
     \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author False} 
-\end{enumerate}
+\end{enumerate} 
 
-\end{section} 
-
-\begin{section}{COLLABORATIONS}
+\section{COLLABORATIONS}
 
 \begin{tabular}{@{}p{0.2\linewidth}@{}p{0.8\linewidth}@{}}
     Member &LSST Dark Energy Science Collaboration \\
 \end{tabular}
 
-\end{section}
-
-\begin{section}{AWARDS}
+\section{AWARDS}
 
 \textbf{Honors and Prizes}
 
@@ -193,29 +187,24 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
     \item Residential College Scholarship for the Summer Program \hfill \textit{2021/05}
     \item University of Macau Full Scholarship (2019-2021) \hfill \textit{2019/08}
 \end{itemize}
-        
-\end{section}
 
-\begin{section}{OBSERVATION EXPERIENCES}
+\section{OBSERVATION EXPERIENCES}
 
 \begin{tabular}{@{}p{0.6\linewidth}@{}p{0.4\linewidth}@{}}
-    Magellan Baade, 6.5m/IMACS & 4 nights (remote) \hfill \textit{2024/09} \\
+    Magellan Baade, 6.5m/IMACS and FIRE & $\sim$ 6 nights (remote) \hfill \textit{2024/09 - \todayym} \\
     CTIO Blanco, 4m/DECam & 3 nights (remote) \hfill \textit{2023/01 - 2023/04} \\
     Personal Remote Observatory at Hebei, China, 10in/QHY9sm & \hfill \textit{2019/08 - 2022/08} \\
     Amateur \href{https://yliu.fit/astrophotography/}{Astro-Landscape and Deep-Sky Photography} & \hfill \textit{2014/10 - Present}
 \end{tabular}
 
-\end{section}
-
-\begin{section}{COLLOQUIA AND SEMINARS}
+\section{COLLOQUIA AND SEMINARS}
 
 \begin{itemize}[leftmargin=1.5em]
+    \item USTC Colloquium (Anhui, China) \hfill \textit{2025/07} 
     \item NCSA lighning talk (IL, US) \hfill \textit{2023/07} 
 \end{itemize}
 
-\end{section}
-
-\begin{section}{PRESENTATIONS IN MEETINGS AND CONFERENCES}
+\section{PRESENTATIONS IN MEETINGS AND CONFERENCES}
 
 \begin{itemize}[leftmargin=1.5em]
     \item Poster, \textit{245th Meeting of the American Astronomical Society} (MD, US): ``GalfitT: Multi-epoch Image Deconvolution and Light Curve Extraction'' \hfill \textit{2025/01} 
@@ -225,64 +214,57 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
     \item Poster, \textit{EU Contest for Young Scientists} (Sofia, Bulgaria): ``Narrow-Band Photometry of Emission Nebulae Using Small-Caliber Telescope'' \hfill \textit{2019/09} 
 \end{itemize}
 
-\end{section}
+\section{TEACHING EXPERIENCES}
 
-\begin{section}{TEACHING EXPERIENCES}
+University of Arizona | Steward Observatory \hfill AZ, US
+\begin{itemize}[leftmargin=1.5em]
+    \item Teaching Assistant for ASTR 540 (Galactic Dynamics) \hfill \textit{2025/08 - \todayym}
+\end{itemize}
 
 University of Illinois at Urbana-Champaign | Department of Astronomy \hfill IL, US
 \begin{itemize}[leftmargin=1.5em]
-    \item Undergraduate Tutor for PHYS 213, 214, and ASTR 210 \hfill \textit{2023/01 - 2023/05}
+    \item Tutor for PHYS 213, 214, and ASTR 210 (Basic Physics and Astronomy) \hfill \textit{2023/01 - 2023/05}
 \end{itemize}
 
-University of Macau | Unofficial Seminar of Physics \hfill Macau SAR, China
+University of Macau | ``Underground'' Seminar of Physics \hfill Macau SAR, China
 \begin{itemize}[leftmargin=1.5em]
     \item Crafted and delivered ``\href{https://github.com/Chisen-Lupus/Seminar-of-Physics-UM/blob/main/SPUM%20102%20The%20tools%20of%20physical%20tool.pdf}{SPUM 102 The tools of the physical tools}'' (\href{https://www.youtube.com/watch?v=nQkv03r-XeQ&list=PLV9fHDZW7hHWQ9rrAk7c9kdeV-Lqyt7pV&index=10}{video}), providing in-depth explorations of mathematical concepts beyond the standard undergraduate curriculum \hfill \textit{2022/02 - 2022/05}
 \end{itemize}
 
-\end{section}
+% \section{OUTREACH}
 
-\begin{section}{OUTREACH}
+% Physics and Mathematics Video Creator on Bilibili \hfill \textit{2021/09 - 2022/08}
+% \begin{itemize}[leftmargin=1.5em]
+%     \item \href{https://www.bilibili.com/video/BV1th411W7xu/}{Complex Variables Video Series} (in Chinese, currently over 160,000 views) 
+% \end{itemize}
 
-Physics and Mathematics Video Creator on Bilibili \hfill \textit{2021/09 - 2022/08}
-\begin{itemize}[leftmargin=1.5em]
-    \item \href{https://www.bilibili.com/video/BV1th411W7xu/}{Complex Variables Video Series} (in Chinese, currently over 160,000 views) 
-\end{itemize}
+% President of Beijing Youth Astronomy Union \hfill \textit{2017/08 - 2018/08} 
+% \begin{itemize}[leftmargin=1.5em]
+%     \item Sidewalk astronomy near Beijing's Olympic Park (organizer)
+%     \item WeChat Official Account ``北京市中学生天文联盟'' (manager, with a post over 100,000 views)
+%     \item 2nd Beijing Astronomy and Astrophysics Olympiad (organizer) 
+% \end{itemize}
 
-President of Beijing Youth Astronomy Union \hfill \textit{2017/08 - 2018/08} 
-\begin{itemize}[leftmargin=1.5em]
-    \item Sidewalk astronomy near Beijing's Olympic Park (organizer)
-    \item WeChat Official Account ``北京市中学生天文联盟'' (manager, with a post over 100,000 views)
-    \item 2nd Beijing Astronomy and Astrophysics Olympiad (organizer) 
-\end{itemize}
-
-\end{section}
-
-\begin{section}{DEPARTMENTAL SERVICES}
+% \section{DEPARTMENTAL SERVICES}
     
-\begin{itemize}[leftmargin=1.5em]
-    \item Director of the Physics Society, University of Macau \hfill \textit{2020/08 - 2021/02}
-    \item Student Helper of the Department of Physics and Chemistry, University of Macau \hfill \textit{2020/07 - 2020/10} 
-\end{itemize}
+% \begin{itemize}[leftmargin=1.5em]
+%     \item Director of the Physics Society, University of Macau \hfill \textit{2020/08 - 2021/02}
+%     \item Student Helper of the Department of Physics and Chemistry, University of Macau \hfill \textit{2020/07 - 2020/10} 
+% \end{itemize}
 
-\end{section}
-
-\begin{section}{RESEARCH MENTEES ADVISED/CO-ADVISED}
+\section{RESEARCH MENTEES ADVISED/CO-ADVISED}
 
 \begin{tabular}{@{}p{0.3\linewidth}@{}p{0.7\linewidth}@{}}
     Arshia Akhtarkavan & University of Arizona \hfill \textit{2024 - Present} \\
-    Diego Miura & Yale University \hfill \textit{2024 - Present} \\
+    Diego Miura & Yale University \hfill \textit{2024 - 2025} \\
 \end{tabular}
 
-\end{section}
-
-\begin{section}{PROFESSIONAL SKILLS}
+\section{PROFESSIONAL SKILLS}
 
 \begin{tabular}{@{}p{0.2\linewidth}@{}p{0.8\linewidth}@{}}
     \textbf{Programming}: & Python/Jupyter, \LaTeX, MATLAB, Git, Arduino, Shell Bash/Zsh, C/C++, Mathematica, Julia, Docker, SQL, and Java \\
     \textbf{Softwares}: & COMSOL, Altium Designer, KiCAD, Solidworks, and Cinema 4D \\
 \end{tabular}
-    
-\end{section} 
 
 \end{document}
 
