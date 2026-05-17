@@ -91,7 +91,7 @@
 
 \textbf{University of Arizona} | Steward Observatory \hfill AZ, US
 \begin{itemize}[leftmargin=1.5em]
-    \item \textit{Master of Science planned in 2026}
+    % \item \textit{(Master of Science planned 12/2026)}
     \item Ph.D. Student (Advisor: \href{mailto:xfan@arizona.edu}{Professor Xiaohui Fan}) \hfill \textit{2024/08 - Present}
 \end{itemize}
 \textbf{University of Illinois Urbana-Champaign} | College of Liberal Arts \& Sciences \hfill IL, US
@@ -151,12 +151,17 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
     
 \textbf{First-Author Publications}
 \begin{enumerate}[leftmargin=1.5em]
-    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author True} 
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author True --refereed True} 
 \end{enumerate}
 
 \textbf{Co-Author Publications}
 \begin{enumerate}[leftmargin=1.5em]
-    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author False} 
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author False --refereed True} 
+\end{enumerate} 
+
+\textbf{Non-refereed / Pending publication}
+\begin{enumerate}[leftmargin=1.5em]
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --refereed False} 
 \end{enumerate} 
 
 % \section{COLLABORATIONS}
