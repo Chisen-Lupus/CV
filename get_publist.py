@@ -6,6 +6,26 @@ try:
     from html import unescape
 
 
+    def normalize_ads_text(text):
+        r'''
+        Normalize weird unicode characters from ADS before LaTeX conversion.
+        '''
+
+        replacements = {
+            '─': '--',
+            '–': '--',
+            '—': '---',
+            '−': '-',
+            '∼': r'$\sim$',
+            '\u00a0': ' ',
+        }
+
+        for old, new in replacements.items():
+            text = text.replace(old, new)
+
+        return text
+
+
     def format_name(name, name_of_interest):
         r'''
         Reformat names from 'Last, First' to 'First Last'
@@ -73,8 +93,12 @@ try:
 
         authors = format_authors(pub['author'], name)
 
+        title_raw = normalize_ads_text(
+            unescape(pub['title'][0])
+        )
+
         title = utf8tolatex(
-            unescape(pub['title'][0]),
+            title_raw,
             non_ascii_only=True
         )
 
@@ -89,7 +113,8 @@ try:
         else:
             formatted_title = f'``{title},\'\''
 
-        pubname = utf8tolatex(pub['pub'])
+        pubname_raw = normalize_ads_text(pub['pub'])
+        pubname = utf8tolatex(pubname_raw)
 
         volume = ''
         if 'volume' in pub:
@@ -162,23 +187,15 @@ try:
             timeout=30
         )
 
-        # print(f'HTTP status: {results.status_code}')
-
         results.raise_for_status()
 
         try:
             data = results.json()
 
         except Exception:
-
-            # print('\n===== RAW RESPONSE =====\n')
-            # print(results.text[:5000])
             raise
 
         if 'response' not in data:
-
-            # print('\n===== ADS ERROR RESPONSE =====\n')
-            # print(data)
 
             raise RuntimeError(
                 'ADS API did not return "response" field'
