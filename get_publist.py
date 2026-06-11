@@ -107,7 +107,7 @@ try:
             doi_link = f'https://doi.org/{pub["doi"][0]}'
 
             formatted_title = (
-                f'\\href{{{doi_link}}}{{``{title},\'\'}}'
+                f'``\\href{{{doi_link}}}{{{title}}},\'\''
             )
 
         else:
