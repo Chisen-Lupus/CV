@@ -16,17 +16,25 @@ try:
                 break
         return h_index
     
-    def get_pubstat(ads_token, library_id, name):
+    def get_pubstat(ads_token, library_id, name, conference_proceedings=None):
         '''
         Count the number of publications and the number of citations
         '''
         encoded_query = urlencode({'q': f'docs(library/{library_id})',
-                                'fl': 'first_author, author, citation_count',
-                                'sort': 'pubdate+desc',
+                                'fl': 'first_author,citation_count,doctype',
+                                'sort': 'pubdate desc',
                                 'rows': 1000
                                 })
         results = requests.get(f'https://api.adsabs.harvard.edu/v1/search/query?{encoded_query}', headers={'Authorization': 'Bearer ' + ads_token})
         publist = results.json()['response']['docs']
+        if conference_proceedings is not None:
+            # Match get_publist.py, including ADS meeting abstracts.
+            conference_types = ('proceedings', 'inproceedings', 'abstract')
+            publist = [
+                pub for pub in publist
+                if (pub.get('doctype') in conference_types) == conference_proceedings
+            ]
+
         # counts
         paper_count = len(publist)
         citation_count_first = sum([pub['citation_count'] for pub in publist if name in pub['first_author']])
@@ -37,14 +45,25 @@ try:
         print(out)
 
     def main():
-        parser = argparse.ArgumentParser(description='Fetch publication list from an ADS library.')
+        parser = argparse.ArgumentParser(description='Calculate publication statistics for an ADS library.')
         parser.add_argument('--ads_token', required=True, help='Your ADS API token')
         parser.add_argument('--library_id', required=True, help='Library ID in ADS')
-        parser.add_argument('--name', required=True, help='Name of interest, optional')
+        parser.add_argument('--name', required=True, help='Name of interest')
+        parser.add_argument(
+            '--conference_proceedings',
+            type=str.lower,
+            choices=('true', 'false'),
+            metavar='{True,False}',
+            help='True counts only conference papers, proceedings and meeting '
+                 'abstracts. False excludes them. Omit to count all types.'
+        )
 
         args = parser.parse_args()
 
-        get_pubstat(args.ads_token, args.library_id, args.name)
+        if args.conference_proceedings is not None:
+            args.conference_proceedings = args.conference_proceedings == 'true'
+
+        get_pubstat(args.ads_token, args.library_id, args.name, args.conference_proceedings)
 
     if __name__ == '__main__':
         main()

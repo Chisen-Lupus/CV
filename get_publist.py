@@ -1,6 +1,7 @@
 try:
     import requests
     import argparse
+    import re
     from urllib.parse import urlencode
     from pylatexenc.latexencode import utf8tolatex
     from html import unescape
@@ -24,6 +25,30 @@ try:
             text = text.replace(old, new)
 
         return text
+
+
+    def format_ads_title(title):
+        """Convert ADS inline markup while preserving existing LaTeX formulas."""
+        title = normalize_ads_text(unescape(title))
+        commands = {
+            'sup': 'textsuperscript',
+            'sub': 'textsubscript',
+            'i': 'textit',
+            'em': 'emph',
+            'b': 'textbf',
+            'strong': 'textbf',
+        }
+        for tag, command in commands.items():
+            title = re.sub(
+                rf'<{tag}(?:\s+[^>]*)?>(.*?)</{tag}\s*>',
+                rf'\\{command}{{\1}}',
+                title,
+                flags=re.IGNORECASE | re.DOTALL,
+            )
+
+        # Entity decoding can introduce characters with special TeX meanings.
+        title = re.sub(r'(?<!\\)([&%#])', r'\\\1', title)
+        return utf8tolatex(title, non_ascii_only=True)
 
 
     def format_name(name, name_of_interest):
@@ -93,14 +118,7 @@ try:
 
         authors = format_authors(pub['author'], name)
 
-        title_raw = normalize_ads_text(
-            unescape(pub['title'][0])
-        )
-
-        title = utf8tolatex(
-            title_raw,
-            non_ascii_only=True
-        )
+        title = format_ads_title(pub['title'][0])
 
         if 'doi' in pub and len(pub['doi'])>0:
 
@@ -144,12 +162,18 @@ try:
         )
 
 
+    def is_conference_proceeding(pub):
+        """Group ADS proceedings, individual papers and meeting abstracts."""
+        return pub.get('doctype') in ('proceedings', 'inproceedings', 'abstract')
+
+
     def get_publications(
         ads_token,
         library_id,
         name=None,
         first_author=None,
-        refereed=None
+        refereed=None,
+        conference_proceedings=None
     ):
         r'''
         Query ADS and print LaTeX publication list.
@@ -159,7 +183,7 @@ try:
             'q': f'docs(library/{library_id})',
             'fl': (
                 'first_author,author,title,pub,volume,'
-                'pubdate,year,page,doi,property'
+                'pubdate,year,page,doi,property,doctype'
             ),
             'sort': 'pubdate desc',
             'rows': 1000
@@ -241,6 +265,12 @@ try:
                 if not is_refereed(pub)
             ]
 
+        if conference_proceedings is not None:
+            publist = [
+                pub for pub in publist
+                if is_conference_proceeding(pub) == conference_proceedings
+            ]
+
         out = ''
 
         for pub in publist:
@@ -282,6 +312,15 @@ try:
             help='True / False'
         )
 
+        parser.add_argument(
+            '--conference_proceedings',
+            type=str.lower,
+            choices=('true', 'false'),
+            metavar='{True,False}',
+            help='True keeps only conference papers, proceedings and meeting '
+                 'abstracts. False excludes them. Omit to keep all types.'
+        )
+
         args = parser.parse_args()
 
         if args.first_author is not None:
@@ -294,12 +333,16 @@ try:
                 args.refereed.lower()=='true'
             )
 
+        if args.conference_proceedings is not None:
+            args.conference_proceedings = args.conference_proceedings == 'true'
+
         get_publications(
             ads_token=args.ads_token,
             library_id=args.library_id,
             name=args.name,
             first_author=args.first_author,
-            refereed=args.refereed
+            refereed=args.refereed,
+            conference_proceedings=args.conference_proceedings
         )
 
 

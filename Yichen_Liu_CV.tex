@@ -145,24 +145,25 @@
 % --shell-escape is needed when compiling
 % `requests` and `urllib` are needed in the code
 % compilation time will be greatly increased by including these commands
+% The ads_token is a public token, which is not sensitive information. A personal token can be generated at https://ui.adsabs.harvard.edu/user/settings/token.
 
 \section{PUBLICATIONS}
 
-Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen}
+Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --conference_proceedings False}
     
 \textbf{First-Author Publications}
 \begin{enumerate}[leftmargin=1.5em]
-    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author True --refereed True} 
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author True --refereed True --conference_proceedings False} 
 \end{enumerate}
 
 \textbf{Co-Author Publications}
 \begin{enumerate}[leftmargin=1.5em]
-    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author False --refereed True} 
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --first_author False --refereed True --conference_proceedings False} 
 \end{enumerate} 
 
-\textbf{Preprints and Conference Proceedings}
+\textbf{Preprints or Non-Refereed Publications}
 \begin{enumerate}[leftmargin=1.5em]
-    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --refereed False} 
+    \input{ |python get_publist.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5wV6CaIjgkGdp --library_id lSSV4SVjSrmt-qgqILgTcA --name Yichen --refereed False --conference_proceedings False} 
 \end{enumerate} 
 
 % \section{COLLABORATIONS}
@@ -174,7 +175,7 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
 \section{MEETING PRESENTATIONS OR POSTERS}
 
 \begin{itemize}[leftmargin=1.5em]
-    \item Talk, \textit{EREBUS Collaboraiton Meeting} (MI, US): ``Information-Preserving Reconstruction of JWST Dithered Imaging: Applications to z∼7.5 Quasar Hosts'' \hfill \textit{2026/08} 
+    \item Talk, \textit{EREBUS Collaboraiton Meeting} (MI, US): ``Information-Preserving Reconstruction of JWST Dithered Imaging: Applications to $z\sim7.5$ Quasar Hosts'' \hfill \textit{2026/08} 
     \item Talk, \textit{EREBUS Collaboraiton Meeting} (Bologna, Italy): ``Probing High-Redshift Quasar Hosts'' \hfill \textit{2025/06} 
     \item Poster, \textit{245th Meeting of the American Astronomical Society} (MD, US): ``GalfitT: Multi-epoch Image Deconvolution and Light Curve Extraction'' \hfill \textit{2025/01} 
     \item Poster, \textit{2nd Annual NCSA Student Research Conference} (IL, US): ``Detection, Instance Segmentation, and Classification for Astronomical Surveys with Deep Learning'' \hfill \textit{2024/04} 
@@ -218,7 +219,7 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
 \end{tabular}
 
 \begin{tabular}{@{}p{0.15\linewidth}@{}p{0.15\linewidth}@{}p{0.7\linewidth}@{}}
-    \multicolumn{3}{@{}l}{\textbf{CoI}}\\
+    \multicolumn{3}{@{}l}{\textbf{Selected CoI}}\\
     HST C34 & 64 Orbits & What Triggers Little Red Dots? An HST Survey of their Galactic Environments (PI: Xiaohui Fan)\\
     Roman C1 & 420.9 Hours & GRACE: The Grism Reionization And Cosmic Evolution Survey (PI: Sangeeta Malhotra)\\
 \end{tabular}
@@ -239,7 +240,7 @@ Summary: \input{ |python get_pubstat.py --ads_token Gh2X1K7QxOgpUq0kU3eG3QWNuer5
 
 University of Arizona | Steward Observatory \hfill AZ, US
 \begin{itemize}[leftmargin=1.5em]
-    \item Teaching Assistant for ASTR 540 (Galactic Dynamics) \hfill \textit{2025/08 - \todayym}
+    \item Teaching Assistant for ASTR 540 (Galactic Dynamics) \hfill \textit{2025/08 - 2025/12}
 \end{itemize}
 
 University of Illinois at Urbana-Champaign | Department of Astronomy \hfill IL, US
